@@ -1,0 +1,17 @@
+{
+  "_comment": "Әр қонаққа уникальный ID беріңіз. URL: ?g=<id>. Аты-жөні автоматты түрде толтырылады.",
+  "guests": {
+    "demo1": {
+      "firstName": "Айгерім",
+      "lastName": "Нұрланқызы",
+      "patronymic": "",
+      "section": "Туысқан"
+    },
+    "demo2": {
+      "firstName": "Ерлан",
+      "lastName": "Мұратұлы",
+      "patronymic": "",
+      "section": "Дос"
+    }
+  }
+}
