@@ -39,12 +39,11 @@
 
   function applyGuest() {
     if (!guest) return;
-    const full = [guest.firstName, guest.patronymic].filter(Boolean).join(" ");
-    introGreeting.textContent = `Сәлеметсіз бе, ${full}!`;
-    rsvpHello.textContent = `Сәлем, ${full}! Төмендегі форманы толтырыңыз.`;
+    const name = guest.firstName || "";
+    introGreeting.textContent = `Сәлеметсіз бе, ${name}!`;
+    rsvpHello.textContent = `Сәлем, ${name}! Төмендегі форманы толтырыңыз.`;
     $("firstName").value = guest.firstName || "";
     $("lastName").value = guest.lastName || "";
-    $("patronymic").value = guest.patronymic || "";
     if (guest.section) $("section").value = guest.section;
   }
 
@@ -111,11 +110,9 @@
 
     const data = {
       timestamp: new Date().toISOString(),
-      guestId: guestId || "",
       firstName: $("firstName").value.trim(),
       lastName: $("lastName").value.trim(),
-      patronymic: $("patronymic").value.trim(),
-      section: $("section").value,
+      section: $("section").value.trim(),
       attending: form.querySelector('input[name="attending"]:checked')?.value || "Иә",
       withPartner: $("withPartner").checked ? "Иә" : "Жоқ",
       message: $("message").value.trim(),
@@ -123,7 +120,7 @@
     };
 
     if (!data.firstName || !data.lastName || !data.section) {
-      formError.textContent = "Аты, тегі және бөлімді толтырыңыз.";
+      formError.textContent = "Өрістерді толтырыңыз.";
       formError.hidden = false;
       return;
     }

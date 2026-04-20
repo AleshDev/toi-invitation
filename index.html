@@ -98,22 +98,8 @@
         </label>
 
         <label class="field">
-          <span class="field__label">Әкесінің аты <em class="muted">(міндетті емес)</em></span>
-          <input type="text" name="patronymic" id="patronymic" autocomplete="additional-name" />
-        </label>
-
-        <label class="field">
-          <span class="field__label">Бөлім <em>*</em></span>
-          <select name="section" id="section" required>
-            <option value="" disabled selected>— таңдаңыз —</option>
-            <option value="Туысқан">Туысқан</option>
-            <option value="Нағашы">Нағашы</option>
-            <option value="Дос">Дос</option>
-            <option value="Әріптес">Әріптес</option>
-            <option value="Көрші">Көрші</option>
-            <option value="Құда-жекжат">Құда-жекжат</option>
-            <option value="Басқа">Басқа</option>
-          </select>
+          <span class="field__label">Кім боп келесіз? <em>*</em></span>
+          <input type="text" name="section" id="section" required maxlength="80" placeholder="мыс. Күйеу жігіттің досы" />
         </label>
 
         <label class="field field--checkbox">
